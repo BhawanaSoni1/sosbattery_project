@@ -1,0 +1,214 @@
+ <body class="@yield('body-class', 'page header-fixed no-sidebar site-layout-full-width header-style-1 menu-has-search menu-has-cart')">
+            <div id="wrapper" class="animsition">
+                <div id="page" class="clearfix">
+
+                    <!-- Preloader Start -->
+                    {{-- <div class="preloader">
+                <div class="loading-container">
+                    <div class="loading"></div>
+                    <div id="loading-icon"><img src="{{ asset('assets/images/loader.svg') }}" alt=""></div>
+                </div>
+            </div> --}}
+                    <!-- Preloader End -->
+
+                    <!-- Header Include -->
+                    @include('layouts.header')
+
+                    <!-- Content Section -->
+                    @yield('content')
+
+                    <!-- Footer Include -->
+                    @include('layouts.footer')
+
+                    <!-- Bottom -->
+                    <div id="bottom" class="clearfix style-1">
+                        <div id="bottom-bar-inner" class="wprt-container">
+                            <div class="bottom-bar-inner-wrap">
+                                <div class="bottom-bar-content">
+                                    <div id="copyright">
+                                        &copy; {{ date('Y') }} SOS Battery Xpert - Design by <a href="https://qubitmindtech.com/" target="_blank">Qubit Mind Tech</a> with Love. All Rights Reserved.
+                                    </div><!-- /#copyright -->
+                                </div><!-- /.bottom-bar-content -->
+
+                                <div class="bottom-bar-menu">
+                                    <ul class="bottom-nav">
+                                        <li class="menu-item {{ request()->routeIs('home') ? 'current-menu-item' : '' }}">
+                                            <a href="{{ route('home') }}">Home</a>
+                                        </li>
+                                        <li class="menu-item {{ request()->routeIs('aboutus') ? 'current-menu-item' : '' }}">
+                                            <a href="{{ route('aboutus') }}">About Us</a>
+                                        </li>
+                                        <li class="menu-item {{ request()->routeIs('services') ? 'current-menu-item' : '' }}">
+                                            <a href="{{ route('services') }}">Book Your MOD</a>
+                                        </li>
+                                    </ul>
+                                </div><!-- /.bottom-bar-menu -->
+                            </div>
+                        </div>
+                    </div><!-- /#bottom -->
+                </div><!-- /#page -->
+            </div><!-- /#wrapper -->
+
+            <a id="scroll-top"></a>
+
+            <!-- Javascript -->
+            <script src="{{ asset('assets/js/jquery.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/plugins.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/bootstrap.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/animsition.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/countto.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/cubeportfolio.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/owl.carousel.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/magnific.popup.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/equalize.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/shortcodes.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/main.js') }}?v={{ now()->timestamp }}"></script>
+
+            <!-- Revolution Slider -->
+            <script src="{{ asset('assets/includes/rev-slider/js/jquery.themepunch.tools.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/jquery.themepunch.revolution.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/js/rev-slider.js') }}?v={{ now()->timestamp }}"></script>
+
+            <!-- Load Extensions only on Local File Systems -->
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.actions.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.carousel.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.kenburn.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.layeranimation.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.migration.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.navigation.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.parallax.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.slideanims.min.js') }}?v={{ now()->timestamp }}"></script>
+            <script src="{{ asset('assets/includes/rev-slider/js/extensions/revolution.extension.video.min.js') }}?v={{ now()->timestamp }}"></script>
+
+            {{-- whatsapp button --}}
+            {{-- <a href="https://wa.me/919413027972" target="_blank" class="whatsapp-button">
+        <div class="ctc_s_7_icon_padding">
+            <svg height="24px" viewBox="0 0 509 512" width="24px">
+                <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
+                    <path style="fill: #ffffff;"
+                        d="M259.253137,0.00180389396 C121.502859,0.00180389396 9.83730687,111.662896 9.83730687,249.413175 C9.83730687,296.530232 22.9142299,340.597122 45.6254897,378.191325 L0.613226597,512.001804 L138.700183,467.787757 C174.430395,487.549184 215.522926,498.811168 259.253137,498.811168 C396.994498,498.811168 508.660049,387.154535 508.660049,249.415405 C508.662279,111.662896 396.996727,0.00180389396 259.253137,0.00180389396 L259.253137,0.00180389396 Z M259.253137,459.089875 C216.65782,459.089875 176.998957,446.313956 143.886359,424.41206 L63.3044195,450.21808 L89.4939401,372.345171 C64.3924908,337.776609 49.5608297,295.299463 49.5608297,249.406486 C49.5608297,133.783298 143.627719,39.7186378 259.253137,39.7186378 C374.871867,39.7186378 468.940986,133.783298 468.940986,249.406486 C468.940986,365.025215 374.874096,459.089875 259.253137,459.089875 Z M200.755924,146.247066 C196.715791,136.510165 193.62103,136.180176 187.380228,135.883632 C185.239759,135.781068 182.918689,135.682963 180.379113,135.682963 C172.338979,135.682963 164.002301,138.050856 158.97889,143.19021 C152.865178,149.44439 137.578667,164.09322 137.578667,194.171258 C137.578667,224.253755 159.487251,253.321759 162.539648,257.402027 C165.600963,261.477835 205.268745,324.111057 266.985579,349.682963 C315.157262,369.636141 329.460495,367.859106 340.450462,365.455539 C356.441543,361.9639 376.521811,350.186865 381.616571,335.917077 C386.711331,321.63837 386.711331,309.399797 385.184018,306.857991 C383.654475,304.305037 379.578667,302.782183 373.464955,299.716408 C367.351242,296.659552 337.288812,281.870254 331.68569,279.83458 C326.080339,277.796676 320.898622,278.418749 316.5887,284.378615 C310.639982,292.612729 304.918689,301.074268 300.180674,306.09099 C296.46161,310.02856 290.477218,310.577055 285.331175,308.389764 C278.564174,305.506821 259.516237,298.869139 236.160607,278.048627 C217.988923,261.847958 205.716906,241.83458 202.149458,235.711949 C198.582011,229.598236 201.835077,225.948292 204.584241,222.621648 C207.719135,218.824546 210.610997,216.097679 213.667853,212.532462 C216.724709,208.960555 218.432625,207.05866 220.470529,202.973933 C222.508433,198.898125 221.137195,194.690767 219.607652,191.629452 C218.07588,188.568136 205.835077,158.494558 200.755924,146.247066 Z"
+                        fill="#ffffff" id="htwaicon-chat"></path>
+                </g>
+            </svg>
+        </div>
+    </a> --}}
+
+            <script type="text/javascript">
+                /* <![CDATA[ */
+                window._wpemojiSettings = {
+                    "baseUrl": "https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/",
+                    "ext": ".png",
+                    "svgUrl": "https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/",
+                    "svgExt": ".svg",
+                    "source": {
+                        "concatemoji": "https:\/\/www.BatterySOS.in\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.4.5"
+                    }
+                };
+                /*! This file is auto-generated */
+                ! function(i, n) {
+                    var o, s, e;
+
+                    function c(e) {
+                        try {
+                            var t = {
+                                supportTests: e,
+                                timestamp: (new Date).valueOf()
+                            };
+                            sessionStorage.setItem(o, JSON.stringify(t))
+                        } catch (e) {}
+                    }
+
+                    function p(e, t, n) {
+                        e.clearRect(0, 0, e.canvas.width, e.canvas.height), e.fillText(t, 0, 0);
+                        var t = new Uint32Array(e.getImageData(0, 0, e.canvas.width, e.canvas.height).data),
+                            r = (e.clearRect(0, 0, e.canvas.width, e.canvas.height), e.fillText(n, 0, 0), new Uint32Array(e.getImageData(0, 0, e.canvas.width, e.canvas.height).data));
+                        return t.every(function(e, t) {
+                            return e === r[t]
+                        })
+                    }
+
+                    function u(e, t, n) {
+                        switch (t) {
+                            case "flag":
+                                return n(e, "\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f", "\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f") ? !1 : !n(e, "\ud83c\uddfa\ud83c\uddf3", "\ud83c\uddfa\u200b\ud83c\uddf3") && !n(e, "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f",
+                                    "\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");
+                            case "emoji":
+                                return !n(e, "\ud83e\udef1\ud83c\udffb\u200d\ud83e\udef2\ud83c\udfff", "\ud83e\udef1\ud83c\udffb\u200b\ud83e\udef2\ud83c\udfff")
+                        }
+                        return !1
+                    }
+
+                    function f(e, t, n) {
+                        var r = "undefined" != typeof WorkerGlobalScope && self instanceof WorkerGlobalScope ? new OffscreenCanvas(300, 150) : i.createElement("canvas"),
+                            a = r.getContext("2d", {
+                                willReadFrequently: !0
+                            }),
+                            o = (a.textBaseline = "top", a.font = "600 32px Arial", {});
+                        return e.forEach(function(e) {
+                            o[e] = t(a, e, n)
+                        }), o
+                    }
+
+                    function t(e) {
+                        var t = i.createElement("script");
+                        t.src = e, t.defer = !0, i.head.appendChild(t)
+                    }
+                    "undefined" != typeof Promise && (o = "wpEmojiSettingsSupports", s = ["flag", "emoji"], n.supports = {
+                        everything: !0,
+                        everythingExceptFlag: !0
+                    }, e = new Promise(function(e) {
+                        i.addEventListener("DOMContentLoaded", e, {
+                            once: !0
+                        })
+                    }), new Promise(function(t) {
+                        var n = function() {
+                            try {
+                                var e = JSON.parse(sessionStorage.getItem(o));
+                                if ("object" == typeof e && "number" == typeof e.timestamp && (new Date).valueOf() < e.timestamp + 604800 && "object" == typeof e.supportTests) return e.supportTests
+                            } catch (e) {}
+                            return null
+                        }();
+                        if (!n) {
+                            if ("undefined" != typeof Worker && "undefined" != typeof OffscreenCanvas && "undefined" != typeof URL && URL.createObjectURL && "undefined" != typeof Blob) try {
+                                var e = "postMessage(" + f.toString() + "(" + [JSON.stringify(s), u.toString(), p.toString()].join(",") + "));",
+                                    r = new Blob([e], {
+                                        type: "text/javascript"
+                                    }),
+                                    a = new Worker(URL.createObjectURL(r), {
+                                        name: "wpTestEmojiSupports"
+                                    });
+                                return void(a.onmessage = function(e) {
+                                    c(n = e.data), a.terminate(), t(n)
+                                })
+                            } catch (e) {}
+                            c(n = f(s, u, p))
+                        }
+                        t(n)
+                    }).then(function(e) {
+                        for (var t in e) n.supports[t] = e[t], n.supports.everything = n.supports.everything && n.supports[t], "flag" !== t && (n.supports.everythingExceptFlag = n.supports.everythingExceptFlag && n.supports[t]);
+                        n.supports.everythingExceptFlag = n.supports.everythingExceptFlag && !n.supports.flag, n.DOMReady = !1, n.readyCallback = function() {
+                            n.DOMReady = !0
+                        }
+                    }).then(function() {
+                        return e
+                    }).then(function() {
+                        var e;
+                        n.supports.everything || (n.readyCallback(), (e = n.source || {}).concatemoji ? t(e.concatemoji) : e.wpemoji && e.twemoji && (t(e.twemoji), t(e.wpemoji)))
+                    }))
+                }((window, document), window._wpemojiSettings);
+                /* ]]> */
+            </script>
+            <style id='wp-emoji-styles-inline-css' type='text/css'>
+                img.wp-smiley,
+                img.emoji {
+                    display: inline !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                    height: 1em !important;
+                    width: 1em !important;
+                    margin: 0 0.07em !important;
+                    vertical-align: -0.1em !important;
+                    background: none !important;
+                    padding: 0 !important;
+                }
+            </style>
