@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Customers\CustomerController;
 
 Route::get('/', function () {
     return view('home');
@@ -66,6 +67,11 @@ Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink
 Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
 
+// Admin - Customers
+Route::get('admin/customers', [CustomerController::class, 'showCustomersList'])->name('customers.list');
+
+//Admin - Ajax - Customer status(is_approve)
+Route::post('/admin/customer/status/update', [CustomerController::class, 'customerStatusUpdate'])->name('customer.status.update');
 
 use Illuminate\Support\Facades\Artisan;
 Route::get('/clear', function () {

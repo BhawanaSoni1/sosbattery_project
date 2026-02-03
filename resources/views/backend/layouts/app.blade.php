@@ -4,4 +4,5 @@
 @include('backend.layouts.sidenavbar')
 @yield('content')
 @include('backend.layouts.footer')
+
 </body>

@@ -61,8 +61,8 @@
       </a>
       <ul class="menu-sub">
         <li class="menu-item active">
-          <a href="index-2.html" class="menu-link">
-            <div data-i18n="Analytics">Analytics</div>
+          <a href="{{route('customers.list')}}" class="menu-link">
+            <div data-i18n="Customers">Customers</div>
           </a>
         </li>
         <li class="menu-item">

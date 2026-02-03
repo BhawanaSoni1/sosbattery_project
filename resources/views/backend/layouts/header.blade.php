@@ -20,8 +20,8 @@
 
     <title>@yield('title', 'Admin Panel')</title>
     
-    <meta name="description" content="Start your development with a Dashboard for Bootstrap 5" />
-    <meta name="keywords" content="dashboard, bootstrap 5 dashboard, bootstrap 5 admin, bootstrap 5 design, bootstrap 5">
+    <meta name="description" content="Professional battery services in Udaipur for cars and inverters, offering reliable solutions at affordable prices with top-notch quality." />
+    <meta name="keywords" content="battery services in Udaipur, car battery services Udaipur, best car battery in Udaipur, battery replacement services">
     <!-- Canonical SEO -->
     <link rel="canonical" href="https://1.envato.market/frest_admin">
     

@@ -19,14 +19,18 @@ class AuthController extends Controller
          $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6'
+            'password' => 'required|string|min:6',
+            'mobile_no' => 'required',
          ]);
          
          $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'name' => $request->name ?? null,
+            'email' => $request->email ?? null,
+            'password' => Hash::make($request->password) ?? null,
+            'dob' => $request->dob ?? null,
+            'mobile_no' => $request->mobile_no,
          ]);
+
       //   Auth::login($user);
         return redirect()->route('dashboard');
     }

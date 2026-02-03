@@ -50,6 +50,8 @@
     <link rel="stylesheet" href="{{asset('admin-assets/vendor/libs/typeahead-js/typeahead.css')}}" />
     <!-- Vendor -->
 <link rel="stylesheet" href="{{asset('admin-assets/vendor/libs/formvalidation/dist/css/formValidation.min.css')}}" />
+{{-- Datepicker --}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
 
     <!-- Page CSS -->
     <!-- Page -->
@@ -137,8 +139,8 @@
         <form id="formAuthentication" class="mb-3" action="{{route('register')}}" method="POST">
           @csrf
             <div class="mb-3">
-            <label for="username" class="form-label">Username</label>
-            <input type="text" class="form-control" id="username" name="name" placeholder="Enter your username" autofocus>
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" autofocus>
             @error('name')
             <p style="color:red">{{$message}}</p>
             @enderror
@@ -154,12 +156,23 @@
             <label class="form-label" for="password">Password</label>
             <div class="input-group input-group-merge">
               <input type="password" id="password" class="form-control" name="password" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" />
-                @error('email')
+                @error('password')
                 <p style="color:red">{{$message}}</p>
                 @enderror
               <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
             </div>
           </div>
+          <div class="mb-3">
+             <label for="dob" class="form-label">Date of Birth</label> 
+             <input type="text" id="dob" name="dob" class="form-control" placeholder="YYYY-MM-DD" value=""> 
+          </div>            
+          <div class="mb-3">
+            <label for="mobile_no" class="form-label">Mobile No.</label>
+            <input type="mobile_no" class="form-control" id="mobile_no" name="mobile_no" placeholder="Enter your mobile no">
+            @error('mobile_no')
+            <p style="color:red">{{$message}}</p>
+            @enderror
+           </div>
           <div class="mb-3">
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="terms-conditions" name="terms">
@@ -190,6 +203,7 @@
 
 <!-- / Content -->
   <!-- Core JS -->
+
   <!-- build:js assets/vendor/js/core.js -->
   <script src="{{asset('admin-assets/vendor/libs/jquery/jquery.js')}}"></script>
   <script src="{{asset('admin-assets/vendor/libs/popper/popper.js')}}"></script>
@@ -215,6 +229,20 @@
 
   <!-- Page JS -->
   <script src="{{asset('admin-assets/js/pages-auth.js')}}"></script>
+  <!-- Bootstrap Datepicker -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+    <script>
+    $(document).ready(function(){
+        $('#dob').datepicker({
+            format: 'yyyy-mm-dd',     // Laravel friendly format
+            endDate: new Date(),      // Future date select na ho
+            autoclose: true,          // Calendar auto close
+            todayHighlight: true
+        });
+    });
+</script>
+
 </body>
 
 

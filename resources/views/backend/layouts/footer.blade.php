@@ -5,7 +5,7 @@
       © <script>
       document.write(new Date().getFullYear())
       </script>
-      , made with ❤️ by <a href="https://pixinvent.com/" target="_blank" class="footer-link fw-semibold">PIXINVENT</a>
+      , made with ❤️ by <a href="https://qubitmindtech.com/" target="_blank" class="footer-link fw-semibold">QUBIT MIND TECH</a>
     </div>
     <div>
       
